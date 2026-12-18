@@ -1,3 +1,9 @@
+# 1.3.2 / 2026-12-18
+
+* Bugfixes
+  * chore(deps): update module golang.org/x/net to v0.65.0 [security] (#22)
+  * fix(deps): update module github.com/yuin/goldmark/v2 to v2.1.17 (#23)
+
 # 1.3.1 / 2026-11-13
 
 * Improvements
