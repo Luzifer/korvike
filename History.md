@@ -1,3 +1,9 @@
+# 1.4.0 / 2026-12-18
+
+  * feat: add `markdownUnsafe` for when you need more HTML in your MD
+  * chore: update github.com/Luzifer/korvike/functions to v1.4.0
+  * fix(deps): update module github.com/yuin/goldmark/v2 to v2.2.0 (#24)
+
 # 1.3.2 / 2026-12-18
 
 * Bugfixes
