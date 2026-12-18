@@ -99,6 +99,14 @@ with some additions:
   EOF
   <h1>headline</h1>
   ```
+- `{{ markdownUnsafe <source> }}`\
+  Format the source using a Markdown parser, preserving raw HTML and unsafe URLs. Only use this for trusted content.
+  ```console
+  $ korvike <<-EOF
+  {{ markdownUnsafe "<div class='note'>raw HTML</div>" }}
+  EOF
+  <div class='note'>raw HTML</div>
+  ```
 - `{{ mustFile <file name> }}` **(Deprecated)**\
   Read a file and place it inside the template. Returns an error when the file cannot be read.
   ```console

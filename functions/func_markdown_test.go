@@ -61,6 +61,28 @@ func TestMarkdown(t *testing.T) {
 	)
 }
 
+func TestMarkdownUnsafe(t *testing.T) {
+	assert.Equal(
+		t,
+		"<h1>Heading</h1>\n<p><strong>bold</strong> and <em>italic</em></p>\n",
+		renderHelper(t, `{{ markdownUnsafe .raw }}`, map[string]any{"raw": "# Heading\n\n**bold** and *italic*"}),
+	)
+
+	// Unsafe URLs are rendered into links.
+	assert.Equal(
+		t,
+		"<p><a href=\"javascript:alert(1)\">click</a></p>\n",
+		renderHelper(t, `{{ markdownUnsafe .raw }}`, map[string]any{"raw": "[click](javascript:alert(1))"}),
+	)
+
+	// Embedded HTML is rendered into the output.
+	assert.Equal(
+		t,
+		"<div class=\"note\">raw HTML</div>",
+		renderHelper(t, `{{ markdownUnsafe .raw }}`, map[string]any{"raw": `<div class="note">raw HTML</div>`}),
+	)
+}
+
 func TestMarkdownFrontmatterInTemplate(t *testing.T) {
 	assert.Equal(
 		t,

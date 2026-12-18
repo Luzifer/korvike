@@ -36,6 +36,12 @@ var (
 		Template:    `{{ markdown "# headline" }}`,
 	}
 
+	docMarkdownUnsafe = FunctionDocumentation{
+		Title:       `{{ markdownUnsafe <source> }}`,
+		Description: "Format the source using a Markdown parser, preserving raw HTML and unsafe URLs. Only use this for trusted content.",
+		Template:    `{{ markdownUnsafe "<div class='note'>raw HTML</div>" }}`,
+	}
+
 	markdownParser = parser.New(
 		parser.WithExtensions(
 			extension.NewGFMParser(),
@@ -44,8 +50,17 @@ var (
 		),
 	)
 
-	markdownRenderer = html.New(
+	safeMarkdownRenderer = html.New(
 		html.WithXHTML(),
+		html.WithExtensions(
+			extension.NewGFMHTMLRenderer(),
+			extension.NewDefinitionListHTMLRenderer(),
+		),
+	)
+
+	unsafeMarkdownRenderer = html.New(
+		html.WithXHTML(),
+		html.WithUnsafe(),
 		html.WithExtensions(
 			extension.NewGFMHTMLRenderer(),
 			extension.NewDefinitionListHTMLRenderer(),
@@ -56,7 +71,8 @@ var (
 func init() {
 	registerFunction("extractMarkdownContent", tplExtractMarkdownContent, true, docExtractMarkdownContent)
 	registerFunction("extractMarkdownFrontmatter", tplExtractMarkdownFrontmatter, true, docExtractMarkdownFrontmatter)
-	registerFunction("markdown", tplMarkdown, true, docMarkdown)
+	registerFunction("markdown", tplMarkdown(safeMarkdownRenderer), true, docMarkdown)
+	registerFunction("markdownUnsafe", tplMarkdown(unsafeMarkdownRenderer), false, docMarkdownUnsafe)
 }
 
 func tplExtractMarkdownContent(content string) (markdown string, err error) {
@@ -78,13 +94,15 @@ func tplExtractMarkdownFrontmatter(content string) (matter map[string]any, err e
 	return matter, nil
 }
 
-func tplMarkdown(content string) (string, error) {
-	var buf bytes.Buffer
+func tplMarkdown(renderer html.Renderer) func(string) (string, error) {
+	return func(content string) (string, error) {
+		var buf bytes.Buffer
 
-	source := []byte(content)
-	if err := markdownRenderer.Render(&buf, source, markdownParser.Parse(source)); err != nil {
-		return "", fmt.Errorf("rendering markdown: %w", err)
+		source := []byte(content)
+		if err := renderer.Render(&buf, source, markdownParser.Parse(source)); err != nil {
+			return "", fmt.Errorf("rendering markdown: %w", err)
+		}
+
+		return buf.String(), nil
 	}
-
-	return buf.String(), nil
 }
