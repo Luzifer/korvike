@@ -5,8 +5,8 @@ github.com/BurntSushi/toml v1.6.0 h1:dRaEfpa2VI55EwlIW72hMRHdWouJeRF7TPYhI+AUQjk
 github.com/BurntSushi/toml v1.6.0/go.mod h1:ukJfTF/6rtPPRCnwkur4qwRxa8vTRFBF0uk2lLoLwho=
 github.com/Luzifer/go_helpers/env v0.5.4 h1:m+ulGq2IR4BerGf0sbXZyZQXHZealKX75X5yfJXdYdY=
 github.com/Luzifer/go_helpers/env v0.5.4/go.mod h1:h8+r3gXYaTeiyIIitZvr/Iwo+Q96CH2z12PnEgkbd80=
-github.com/Luzifer/korvike/functions v1.3.2 h1:btmmPluNdWdtZR6ulCA4M7aJM7ZYEIoRhn7eHcD6nME=
-github.com/Luzifer/korvike/functions v1.3.2/go.mod h1:4/12gorE02zIQt0P1fjkknPp6aoJlh+o1Uce1um97SM=
+github.com/Luzifer/korvike/functions v1.4.0 h1:YQ1oiGJ+1lGbH0evdhcvtV3dKLujOdH48AsiaQ4+0Mw=
+github.com/Luzifer/korvike/functions v1.4.0/go.mod h1:z3wiMIrBeSAYfnvOqmo0Lfk4f762F00AvNHB16sjF+8=
 github.com/Luzifer/rconfig/v2 v2.6.3 h1:a3/uiCENbF1EllPzLa9Fav4KeKvwJjWeSHjGwHtwYWk=
 github.com/Luzifer/rconfig/v2 v2.6.3/go.mod h1:56nLhDKm1ubJ2N24mF7USmhW+jCP2sqGrnEBbM8G+BQ=
 github.com/Masterminds/goutils v1.1.1 h1:5nUrii3FMTL5diU80unEVvNevw1nH4+ZV4DSLVJLSYI=

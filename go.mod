@@ -4,7 +4,7 @@ go 1.26.0
 
 require (
 	github.com/Luzifer/go_helpers/env v0.5.4
-	github.com/Luzifer/korvike/functions v1.3.2
+	github.com/Luzifer/korvike/functions v1.4.0
 	github.com/Luzifer/rconfig/v2 v2.6.3
 )
 
